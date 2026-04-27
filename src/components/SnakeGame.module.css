@@ -1,0 +1,351 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 12px;
+  padding: 16px;
+  background: radial-gradient(ellipse at 50% 0%, #0f1f3d 0%, #0a0e1a 60%);
+}
+
+/* ── Title ────────────────────────────────────────────────────────────── */
+.title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow: 0 0 30px rgba(74,222,128,0.5), 0 0 60px rgba(74,222,128,0.2);
+  user-select: none;
+}
+
+/* ── HUD ──────────────────────────────────────────────────────────────── */
+.hud {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 676px;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+
+.lives { display: flex; gap: 4px; }
+.heart { font-size: 1.3rem; transition: opacity 0.3s; }
+
+.score, .level {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.04em;
+}
+.score { margin-left: auto; }
+.score strong, .level strong { color: #fff; font-size: 1.05rem; }
+
+/* ── Canvas wrap ──────────────────────────────────────────────────────── */
+.canvasWrap {
+  position: relative;
+  line-height: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.08),
+              0 20px 60px rgba(0,0,0,0.6),
+              0 0 80px rgba(74,222,128,0.06);
+}
+
+.canvas { display: block; }
+
+/* ── Overlays ─────────────────────────────────────────────────────────── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10,14,26,0.82);
+  backdrop-filter: blur(6px);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 28px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  text-align: center;
+  max-width: 340px;
+}
+
+.cardIcon { font-size: 3rem; line-height: 1; }
+
+.card h2 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.rankAchieved {
+  background: linear-gradient(135deg, #ffd700, #ffb400);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sub { font-size: 0.9rem; color: rgba(255,255,255,0.55); margin: 0; }
+
+.tips {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.65);
+  text-align: left;
+}
+.tips li { padding: 5px 8px; background: rgba(255,255,255,0.04); border-radius: 6px; }
+
+.keyHint {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.03em;
+}
+
+.finalScore {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.8);
+}
+.finalScore strong { color: #ffd700; font-size: 1.4rem; }
+
+.btn {
+  padding: 13px 40px;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+  color: #0a1a0f;
+  box-shadow: 0 4px 20px rgba(74,222,128,0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+  cursor: pointer;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(74,222,128,0.55); }
+.btn:active { transform: translateY(0); }
+
+/* ── Name input form ──────────────────────────────────────────────────── */
+.nameForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.nameInput {
+  width: 100%;
+  padding: 11px 16px;
+  font-size: 1rem;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  color: #fff;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+.nameInput::placeholder { color: rgba(255,255,255,0.3); }
+.nameInput:focus {
+  border-color: rgba(74,222,128,0.6);
+  box-shadow: 0 0 0 3px rgba(74,222,128,0.15);
+}
+
+/* ── Ready card ──────────────────────────────────────────────────────── */
+.readyCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 40px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 20px;
+  text-align: center;
+  animation: popIn 0.2s ease-out;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes snakeBounce {
+  from { transform: scale(1); }
+  to   { transform: scale(1.15); }
+}
+
+.readyPulse {
+  font-size: 2.8rem;
+  animation: snakeBounce 0.65s ease-in-out infinite alternate;
+}
+
+.readyText {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+.readySub {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.4);
+  margin: 0;
+}
+
+/* ── Death banner ─────────────────────────────────────────────────────── */
+.deathBanner {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0 auto;
+  width: fit-content;
+  padding: 12px 28px;
+  background: rgba(220,30,55,0.85);
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  backdrop-filter: blur(4px);
+  animation: pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: 0.85; transform: translateY(-50%) scale(1); }
+  to   { opacity: 1;    transform: translateY(-50%) scale(1.04); }
+}
+
+/* ── Rankings panel ───────────────────────────────────────────────────── */
+.rankPanel {
+  width: 100%;
+  max-width: 676px;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rankTitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.rankEmpty {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.25);
+  text-align: center;
+  padding: 4px 0;
+}
+
+.rankRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.rankFirst {
+  background: rgba(255,215,0,0.08);
+  border: 1px solid rgba(255,215,0,0.15);
+}
+
+.rankMedal { font-size: 1.2rem; flex-shrink: 0; }
+
+.rankName {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rankScore {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffd700;
+  letter-spacing: 0.02em;
+}
+
+.rankLevel {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.4);
+  flex-shrink: 0;
+}
+
+/* ── Mobile D-pad ─────────────────────────────────────────────────────── */
+.dpad {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.dpadRow { display: flex; gap: 4px; }
+
+.dpadBtn {
+  width: 52px; height: 52px;
+  font-size: 1.1rem;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 10px;
+  color: rgba(255,255,255,0.8);
+  transition: background 0.1s;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+.dpadBtn:active { background: rgba(255,255,255,0.2); }
+.dpadCenter {
+  background: transparent;
+  border-color: transparent;
+  color: rgba(255,255,255,0.15);
+  pointer-events: none;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .root { padding: 10px 8px; gap: 8px; }
+  .canvasWrap { transform: scale(0.9); transform-origin: top center; }
+  .dpad { display: flex; }
+  .hud { max-width: 610px; padding: 8px 12px; }
+  .rankPanel { max-width: 610px; }
+  .title { font-size: 1.3rem; }
+}
+
+@media (max-width: 500px) {
+  .canvasWrap { transform: scale(0.72); }
+}
